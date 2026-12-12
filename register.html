@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no">
+  <title>Daftar Undian</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="wrap" style="max-width:520px; padding-top:8vh; display:flex; flex-direction:column; align-items:center;">
+    
+    <div style="text-align:center; margin-bottom:30px;">
+      <h1 style="font-size:2.2rem;">Registrasi</h1>
+      <p class="subtitle">Masukkan GrowID kamu untuk ikut undian.</p>
+    </div>
+
+    <section class="glass-card" id="cardLoading" style="width:100%; text-align:center;">
+      <p style="color:var(--text-dim);">Memeriksa status pendaftaran...</p>
+    </section>
+
+    <section class="glass-card" id="cardForm" hidden style="width:100%;">
+      <div style="margin-bottom:15px;">
+        <input id="growIdInput" type="text" placeholder="Contoh: Andi#1234" autocomplete="off" style="text-align:center; width:100%; font-size:1.1rem; padding:20px;">
+      </div>
+      <button class="btn-primary" id="registerBtn">DAFTAR SEKARANG</button>
+      <p id="formMsg" style="color:var(--danger); font-size:0.9rem; margin-top:15px; text-align:center;"></p>
+      <p style="font-size:0.8rem; color:var(--text-dim); text-align:center; margin-top:15px;">*Setiap user hanya bisa mendaftar 1 kali.</p>
+    </section>
+
+    <section class="glass-card" id="cardDone" hidden style="width:100%; text-align:center;">
+      <h2 style="color:var(--cyan); margin-bottom:10px;">Berhasil Terdaftar!</h2>
+      <p style="color:var(--text-dim); margin-bottom:20px;">Kamu sudah masuk dalam daftar undian.</p>
+      <div style="background:rgba(0,0,0,0.3); padding:15px; border-radius:12px; border:1px solid var(--glass-border);">
+        <span style="font-size:0.8rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">GrowID Kamu</span>
+        <div id="doneGrowId" style="font-size:1.5rem; font-weight:800; color:var(--gold); margin-top:5px;">-</div>
+      </div>
+    </section>
+
+    <section class="glass-card" id="cardClosed" hidden style="width:100%; text-align:center;">
+      <h2 style="color:var(--danger); margin-bottom:10px;">Pendaftaran Ditutup</h2>
+      <p style="color:var(--text-dim);">Maaf, waktu pendaftaran untuk undian ini sudah habis.</p>
+    </section>
+
+  </div>
+  <div id="toast"></div>
+
+  <!-- FIREBASE SDK V8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

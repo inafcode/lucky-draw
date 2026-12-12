@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no">
+  <title>Lucky Draw - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- BACKGROUND MESH -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box glass-card">
+      <h2 style="text-align:center; margin-bottom: 10px;">Superadmin</h2>
+      <p style="text-align:center; color:var(--text-dim); font-size:0.9rem; margin-bottom: 25px;">Halaman ini hanya bisa diakses oleh admin.</p>
+      
+      <div style="margin-bottom: 15px;">
+        <input id="adminEmail" type="email" placeholder="Email Admin">
+      </div>
+      <div style="margin-bottom: 25px;">
+        <input id="adminPass" type="password" placeholder="Password">
+      </div>
+      <button class="btn-primary" id="loginBtn">MASUK DASHBOARD</button>
+      <p id="loginMsg" style="color:var(--danger); font-size:0.85rem; margin-top:15px; text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="appContent" style="display:none;">
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <h1>Lucky Draw</h1>
+          <p class="subtitle">Sistem Undian GrowID Real-time</p>
+        </div>
+        <button class="btn-ghost" id="logoutBtn" style="color:var(--danger); border-color:rgba(244,63,94,0.3);">Logout</button>
+      </header>
+
+      <div class="grid-2">
+        
+        <!-- KOLOM KIRI -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          
+          <!-- Kontrol Event -->
+          <section class="glass-card">
+            <div class="toggle-container">
+              <span class="toggle-label">Status Pendaftaran</span>
+              <label class="switch">
+                <input type="checkbox" id="toggleRegCheck">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;">
+              Tutup pendaftaran sebelum undian dimulai agar tidak ada pemain baru yang masuk secara tidak sengaja.
+            </p>
+          </section>
+
+          <!-- Pemain Terdaftar -->
+          <section class="glass-card" style="flex:1;">
+            <div class="card-title">
+              <span>Live Pendaftar</span>
+              <span style="background:var(--accent-glow); color:#fff; padding:4px 12px; border-radius:20px; font-size:0.85rem;" id="playerCount">0</span>
+            </div>
+            <p style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--text-dim); margin-bottom:15px;">
+              <span id="liveDot" style="width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow: 0 0 10px #10b981;"></span>
+              <span id="liveText">Menunggu koneksi...</span>
+            </p>
+            <div class="list-container" id="playerList"></div>
+            
+            <div style="display:flex; gap:10px; margin-top:20px;">
+              <button class="btn-ghost" id="copyLinkBtn" style="flex:1;">🔗 Salin Link</button>
+              <button class="btn-danger" id="resetEventBtn" style="flex:1;">🗑️ Reset Data</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- KOLOM KANAN -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          
+          <!-- Panel Undian -->
+          <section class="glass-card">
+            <div class="card-title">Panel Undian</div>
+            
+            <div class="toggle-container" style="padding: 15px 20px;">
+              <span class="toggle-label">Jumlah Pemenang</span>
+              <div style="display:flex; align-items:center; gap:15px;">
+                <button id="minusBtn" style="background:rgba(255,255,255,0.1); color:#fff; width:35px; height:35px; border-radius:10px; font-size:1.2rem;">−</button>
+                <span id="countVal" style="font-size:1.5rem; font-weight:800; color:var(--gold); min-width:30px; text-align:center;">5</span>
+                <button id="plusBtn" style="background:rgba(255,255,255,0.1); color:#fff; width:35px; height:35px; border-radius:10px; font-size:1.2rem;">+</button>
+              </div>
+            </div>
+
+            <div class="draw-display" id="display">
+              <span>Siap mengundi?</span>
+            </div>
+
+            <button class="btn-primary" id="drawBtn" style="font-size:1.1rem; padding:20px;">🎲 MULAI UNDIAN</button>
+            <div class="winners-grid" id="winners"></div>
+          </section>
+
+          <!-- Riwayat -->
+          <section class="glass-card">
+            <div class="card-title">
+              <span>Riwayat Undian</span>
+              <button id="clearHistBtn" style="background:none; color:var(--text-dim); font-size:0.8rem; text-decoration:underline;">Hapus</button>
+            </div>
+            <div id="histList" style="max-height:200px; overflow-y:auto;"></div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- LIBRARY CONFETTI -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <!-- FIREBASE SDK V8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
